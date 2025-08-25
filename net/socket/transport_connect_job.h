@@ -11,6 +11,7 @@
 #include <string>
 #include <variant>
 #include <vector>
+#include <stdlib.h>
 
 #include "base/containers/flat_set.h"
 #include "base/containers/span.h"
@@ -114,7 +115,7 @@ class NET_EXPORT_PRIVATE TransportConnectJob : public ConnectJob {
   // TODO(willchan): Base this off RTT instead of statically setting it. Note we
   // choose a timeout that is different from the backup connect job timer so
   // they don't synchronize.
-  static constexpr base::TimeDelta kIPv6FallbackTime = base::Milliseconds(300);
+  static constexpr base::TimeDelta kIPv6FallbackTime = base::Milliseconds(getenv("IPV6FALLBACKTIME") ? atoi(getenv("IPV6FALLBACKTIME")) : 300);
 
   struct NET_EXPORT_PRIVATE EndpointResultOverride {
     EndpointResultOverride(HostResolverEndpointResult result,
